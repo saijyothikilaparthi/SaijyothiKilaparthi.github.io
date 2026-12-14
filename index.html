@@ -18,7 +18,7 @@
       --line: rgba(26, 26, 25, 0.14);
       --line-strong: rgba(26, 26, 25, 0.28);
       --muted: rgba(26, 26, 25, 0.62);
-      --accent: #e30613;
+      --accent: #7c3aed;
       --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --ease: cubic-bezier(.16, 1, .3, 1);
@@ -108,6 +108,7 @@
     .hero {
       min-height: calc(100vh - 68px);
       border-bottom: 1px solid var(--line);
+      overflow-x: clip;
     }
     .hero .mono { color: var(--muted); }
     .hero-inner {
@@ -120,10 +121,37 @@
     .hero-photo img {
       display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0%;
       /* transparent cut-out; the shoulder and bottom fades are built into profile.webp */
-      filter: grayscale(1) contrast(1.06);
+      filter: none;
       transition: filter .5s ease;
     }
-    .hero-photo img:hover { filter: none; }
+    .hero-photo img:hover { filter: grayscale(1) contrast(1.06); }
+
+    /* violet fumes drifting behind the photo */
+    .hero-photo { position: relative; isolation: isolate; }
+    .hero-photo img { position: relative; z-index: 1; }
+    .fumes { position: absolute; inset: -12% -18% 0; z-index: 0; pointer-events: none; overflow: visible; }
+    .fumes span {
+      position: absolute; border-radius: 50%; filter: blur(38px); opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, .55), rgba(167, 139, 250, .25) 45%, transparent 70%);
+      animation: fume 14s ease-in-out infinite;
+    }
+    .fumes span:nth-child(1) { width: 62%; height: 52%; left: 4%;  bottom: 6%;  animation-delay: 0s; }
+    .fumes span:nth-child(2) { width: 54%; height: 48%; right: 2%; bottom: 14%; animation-delay: -3.5s; animation-duration: 16s; }
+    .fumes span:nth-child(3) { width: 46%; height: 42%; left: 26%; bottom: 28%; animation-delay: -7s;   animation-duration: 18s; }
+    .fumes span:nth-child(4) { width: 40%; height: 36%; left: 10%; top: 8%;     animation-delay: -10.5s; animation-duration: 15s;
+      background: radial-gradient(circle, rgba(167, 139, 250, .5), transparent 70%); }
+    .fumes span:nth-child(5) { width: 38%; height: 34%; right: 6%; top: 18%;    animation-delay: -5s;   animation-duration: 17s;
+      background: radial-gradient(circle, rgba(196, 181, 253, .55), transparent 70%); }
+    @keyframes fume {
+      0%   { opacity: 0;   transform: translate3d(0, 30px, 0) scale(.85) rotate(0deg); }
+      25%  { opacity: .9; }
+      50%  { opacity: .75; transform: translate3d(18px, -30px, 0) scale(1.08) rotate(12deg); }
+      75%  { opacity: .9; }
+      100% { opacity: 0;   transform: translate3d(-14px, -80px, 0) scale(1.2) rotate(-8deg); }
+    }
+    html.js body:not(.ready) .fumes { opacity: 0; }
+    body.ready .fumes { animation: fumesIn 1.6s ease .3s backwards; }
+    @keyframes fumesIn { from { opacity: 0; } to { opacity: 1; } }
     .hero h1 {
       font-size: clamp(2.4rem, 6vw, 5.5rem);
       font-weight: 700; text-transform: uppercase;
@@ -244,8 +272,8 @@
     html.js .reveal.in { opacity: 1; transform: none; }
 
 
-    /* ---------- Red · black · white theme ---------- */
-    :root { --accent: #d90429; --accent-dark: #a5001d; }
+    /* ---------- Violet · black · white theme ---------- */
+    :root { --accent: #7c3aed; --accent-dark: #5b21b6; --accent-light: #a78bfa; }
     ::selection { background: var(--accent); color: #fff; }
     .intro-bar span { background: var(--accent); }
 
@@ -264,7 +292,7 @@
     .btn-ghost:hover { background: var(--ink); color: #fff; }
 
     .index a b { color: var(--accent); }
-    .index a:hover { color: var(--ink); background: rgba(217, 4, 41, .05); }
+    .index a:hover { color: var(--ink); background: rgba(124, 58, 237, .05); }
     .sec-head .mono { color: var(--accent); }
     .sec-head h2::after { content: "."; color: var(--accent); }
 
@@ -285,21 +313,22 @@
     .about-facts b { color: var(--ink); }
     .about-facts b::before { content: "— "; color: var(--accent); }
 
-    /* contact + footer: black band with white text and red accents */
+    /* contact + footer: black band with white text and violet accents */
     .contact { background: var(--ink); color: #fff; border-bottom: 0; }
-    .contact .mono[style] { color: var(--accent) !important; }
+    .contact .mono[style] { color: var(--accent-light) !important; }
     .contact-sub { color: rgba(255, 255, 255, .65); }
     .contact h2.big a { color: #fff; }
-    .contact h2.big a:hover { color: var(--accent); }
+    .contact h2.big a:hover { color: var(--accent-light); }
     .contact .btn-solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
     .contact .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .5); }
     .contact .btn-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
     footer { background: var(--ink); border-top: 1px solid rgba(255, 255, 255, .12); }
     footer .wrap { color: rgba(255, 255, 255, .55); }
-    footer a:hover { color: var(--accent); }
+    footer a:hover { color: var(--accent-light); }
 
     /* icon links under the hero buttons */
-    .hero-actions { align-items: center; }
+    .hero-actions { align-items: center; flex-wrap: nowrap; }
+    .hero-actions .btn { white-space: nowrap; flex-shrink: 0; }
     .socials { display: flex; gap: 10px; margin-left: 6px; }
     .socials a {
       width: 44px; height: 44px; display: grid; place-items: center;
@@ -405,7 +434,7 @@
     .art { aspect-ratio: 16 / 9; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(16px, 3vw, 32px); color: #fff; overflow: hidden; }
     .art-title { font-size: clamp(1.8rem, 4.4vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: .95; }
     .art-sub { color: rgba(255,255,255,.55); margin-top: 12px; }
-    .art-mic { position: absolute; top: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); width: clamp(44px, 6vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 10px rgba(217,4,41,.18), 0 0 0 22px rgba(217,4,41,.08); }
+    .art-mic { position: absolute; top: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); width: clamp(44px, 6vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 10px rgba(124,58,237,.18), 0 0 0 22px rgba(124,58,237,.08); }
     .art-mic::before { content: ""; position: absolute; left: 50%; top: 24%; width: 26%; height: 36%; transform: translateX(-50%); border-radius: 99px; background: #fff; }
     .art-mic::after { content: ""; position: absolute; left: 50%; top: 46%; width: 42%; height: 26%; transform: translateX(-50%); border: 2px solid #fff; border-top: 0; border-radius: 0 0 99px 99px; }
 
@@ -434,24 +463,30 @@
     html.js body:not(.ready) .socials a { opacity: 0; }
     html.js body:not(.ready) .hero h1 { opacity: 1; }
     body.ready header { animation: slideDown .9s var(--ease) backwards; }
-    body.ready .hero-text > .mono { animation: fadeUp .9s var(--ease) .1s backwards; }
-    /* the name: typed out letter by letter with a blinking red caret */
-    .hero h1 .ch { white-space: pre; }
-    html.js .hero h1 .ch:not(.typed) { opacity: 0; }
-    .hero h1 .caret { display: inline-block; width: .07em; height: .82em; margin-left: .04em; vertical-align: -.02em;
-      background: var(--accent); animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    body.ready .hero-lead { animation: fadeUp 1s var(--ease) 3.4s backwards; }
-    body.ready .hero-actions > .btn { animation: fadeUp .9s var(--ease) backwards; }
-    body.ready .hero-actions > .btn:nth-child(1) { animation-delay: 3.55s; }
-    body.ready .hero-actions > .btn:nth-child(2) { animation-delay: 3.65s; }
-    body.ready .socials a { animation: fadeUp .8s var(--ease) backwards; }
-    body.ready .socials a:nth-child(1) { animation-delay: 3.75s; }
-    body.ready .socials a:nth-child(2) { animation-delay: 3.83s; }
-    body.ready .socials a:nth-child(3) { animation-delay: 3.91s; }
+    /* hero: every piece slides in from the left, one after another */
+    @keyframes fromLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+    .hero h1 .line { overflow: visible; }
+    html.js body:not(.ready) .hero h1 .line > span,
+    html.js body:not(.ready) .hero-photo img { opacity: 0; }
+    body.ready .hero-text > .mono,
+    body.ready .hero h1 .line > span,
+    body.ready .hero-lead,
+    body.ready .hero-actions > .btn,
+    body.ready .socials a,
+    body.ready .hero-photo img { animation: fromLeft 1.1s var(--ease) backwards; }
+    body.ready .hero-photo img                     { animation-delay: .1s; animation-duration: 1.3s; }
+    body.ready .hero-text > .mono                  { animation-delay: .5s; }
+    body.ready .hero h1 .line:nth-child(1) > span  { animation-delay: .7s; }
+    body.ready .hero h1 .line:nth-child(2) > span  { animation-delay: .9s; }
+    body.ready .hero-lead                          { animation-delay: 1.1s; }
+    body.ready .hero-actions > .btn:nth-child(1)   { animation-delay: 1.3s; }
+    body.ready .hero-actions > .btn:nth-child(2)   { animation-delay: 1.42s; }
+    body.ready .socials a:nth-child(1)             { animation-delay: 1.54s; }
+    body.ready .socials a:nth-child(2)             { animation-delay: 1.64s; }
+    body.ready .socials a:nth-child(3)             { animation-delay: 1.74s; }
     .hero-photo { will-change: transform; }
 
-    /* section headings: label slides, title rises, red dot pops */
+    /* section headings: label slides, title rises, violet dot pops */
     html.js .sec-head.reveal { opacity: 1; transform: none; }
     html.js .sec-head .mono { opacity: 0; transform: translateX(-18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
     html.js .sec-head h2 { overflow: hidden; padding-bottom: .08em; }
@@ -514,7 +549,7 @@
     @media (max-width: 800px) {
       .hero, .hero-inner { min-height: 0; }
       .hero-inner { grid-template-columns: 1fr; gap: 8px; padding-top: 28px; padding-bottom: 40px; }
-      .hero-photo { justify-self: center; max-width: 320px; }
+      .hero-photo { justify-self: center; max-width: 260px; order: -1; margin-bottom: 8px; }
       .sec-head .mono, .sec-head h2,
       .entry .term, .entry .def,
       .about-text, .about-facts { grid-column: 1 / -1; }
@@ -533,10 +568,20 @@
       .about-facts { grid-template-columns: 1fr; }
       .contact-row .btn { flex: 1 1 auto; justify-content: center; }
       .socials { margin-left: 0; }
+      .hero-actions { gap: 6px; }
+      .hero-actions .btn { padding: 10px 12px; font-size: .64rem; letter-spacing: .08em; }
+      .socials { gap: 6px; }
+      .socials a { width: 36px; height: 36px; }
+      .socials svg { width: 16px; height: 16px; }
       .back-head h3 .ptag { display: block; margin: 8px 0 0; }
       .edu-meta { flex-direction: column; gap: 4px; }
       .contact h2.big { margin: 16px 0 28px; }
       footer .wrap { flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 380px) {
+      .hero-actions .btn { padding: 10px 9px; letter-spacing: .05em; }
+      .socials a { width: 32px; height: 32px; }
+      .socials svg { width: 15px; height: 15px; }
     }
 
     /* Animations play for everyone (site owner's choice); only the photo drift is skipped when motion is reduced */
@@ -580,8 +625,8 @@
         <p class="mono">AI Engineer Trainee at AI Karyashala — Visakhapatnam</p>
         <h1 aria-label="Sai Jyothi Kilaparthi"><span class="line" aria-hidden="true"><span>Sai Jyothi</span></span><span class="line" aria-hidden="true"><span class="red">Kilaparthi</span></span></h1>
         <p class="hero-lead">
-          I build Python full-stack and AI-native applications with FastAPI, PostgreSQL and modern AI tools.
-          <em>Clean code, clear APIs, practical AI.</em>
+          I design and ship production-ready Python applications, from FastAPI and PostgreSQL backends to AI features that solve real problems.
+          <em>Reliable systems. Clean architecture. AI with purpose.</em>
         </p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#projects">View work</a>
@@ -600,19 +645,11 @@
         </div>
       </div>
       <figure class="hero-photo">
+        <div class="fumes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         <img src="profile.webp" alt="Portrait of Sai Jyothi Kilaparthi" width="960" height="1280">
       </figure>
       </div>
     </div>
-
-    <nav class="wrap index mono reveal stagger" aria-label="Sections">
-      <a href="#about"><b>01</b>About</a>
-      <a href="#experience"><b>02</b>Experience</a>
-      <a href="#skills"><b>03</b>Skills</a>
-      <a href="#projects"><b>04</b>Projects</a>
-      <a href="#education"><b>05</b>Education</a>
-      <a href="#contact"><b>06</b>Contact</a>
-    </nav>
 
     <!-- About -->
     <section id="about">
@@ -630,15 +667,13 @@
           </div>
           <div class="about-text">
             <p>
-              I'm a Computer Science graduate focused on Python full-stack development and
-              AI-native applications. I build backend services with FastAPI and PostgreSQL,
-              web interfaces with HTML, CSS and JavaScript, and AI features such as retrieval,
-              chat and speech.
+              I build full-stack Python apps with AI at the core: FastAPI and PostgreSQL
+              backends, clean web interfaces, and features like retrieval, chat and speech.
             </p>
             <p class="dim">
-              I learned to code by understanding the problem first, then writing the steps. I still
-              work that way, now alongside AI coding agents like Claude and ChatGPT Codex. My goal is
-              to grow into a strong AI engineer through plenty of hands-on work.
+              I start with the problem, not the code, and ship faster by working alongside
+              AI coding agents like Claude and latentcode. I'm becoming a strong AI engineer
+              one real project at a time.
             </p>
           </div>
         </div>
@@ -930,32 +965,6 @@
   </footer>
 
   <script>
-    // Hero name: typed out letter by letter once the page is ready
-    (function () {
-      var chars = [];
-      document.querySelectorAll('.hero h1 .line > span').forEach(function (el) {
-        var text = el.textContent; el.textContent = '';
-        text.split('').forEach(function (c) {
-          var s = document.createElement('span');
-          s.className = 'ch'; s.textContent = c;
-          el.appendChild(s); chars.push(s);
-        });
-      });
-      if (!chars.length) return;
-      var caret = document.createElement('span');
-      caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
-      chars[0].parentNode.insertBefore(caret, chars[0]);
-      document.addEventListener('page-ready', function () {
-        var i = 0;
-        setTimeout(function step() {
-          chars[i].classList.add('typed');
-          chars[i].parentNode.insertBefore(caret, chars[i].nextSibling);
-          i++;
-          if (i < chars.length) setTimeout(step, chars[i - 1].textContent === ' ' ? 260 : 140);
-        }, 250);
-      });
-    })();
-
     // Intro: hide after the bar fills (only once per session)
     (function () {
       var intro = document.getElementById('intro');
