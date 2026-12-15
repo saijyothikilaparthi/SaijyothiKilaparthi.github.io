@@ -430,13 +430,6 @@
     .shot-bar span { margin-left: 8px; text-transform: none; letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; }
     .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
     .shot img.top { object-position: top; }
-    .shot-art { background: var(--ink); }
-    .art { aspect-ratio: 16 / 9; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(16px, 3vw, 32px); color: #fff; overflow: hidden; }
-    .art-title { font-size: clamp(1.8rem, 4.4vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: .95; }
-    .art-sub { color: rgba(255,255,255,.55); margin-top: 12px; }
-    .art-mic { position: absolute; top: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); width: clamp(44px, 6vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 10px rgba(124,58,237,.18), 0 0 0 22px rgba(124,58,237,.08); }
-    .art-mic::before { content: ""; position: absolute; left: 50%; top: 24%; width: 26%; height: 36%; transform: translateX(-50%); border-radius: 99px; background: #fff; }
-    .art-mic::after { content: ""; position: absolute; left: 50%; top: 46%; width: 42%; height: 26%; transform: translateX(-50%); border: 2px solid #fff; border-top: 0; border-radius: 0 0 99px 99px; }
 
     /* ---------- Mobile menu ---------- */
     .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 3px; background: transparent; cursor: pointer; position: relative; }
@@ -861,13 +854,9 @@
           <article class="pcard reveal">
             <div class="pcard-inner">
               <div class="face front">
-                <div class="shot shot-art" aria-hidden="true">
+                <div class="shot">
                   <span class="shot-bar mono"><i></i><i></i><i></i><span>digital-me · in development</span></span>
-                  <div class="art">
-                    <span class="art-mic"></span>
-                    <p class="art-title">Ask me<br>anything.</p>
-                    <p class="mono art-sub">Text · Voice · Answers from my own facts</p>
-                  </div>
+                  <img class="top" src="digitalme.webp" alt="Digital Me chat page in a dark clay style: the heading “Saijyothi Kilaparthi”, a note that answers come from facts about me, clay pictures of a laptop, a graduation cap, a robot and a rocket, and buttons to choose a visitor type and a suggested question" width="885" height="909" loading="lazy">
                 </div>
                 <div class="pcard-info">
                   <p class="mono pnum">03</p>
